@@ -1,0 +1,90 @@
+{
+  "skill_name": "payum-create-gateway",
+  "evals": [
+    {
+      "id": 1,
+      "name": "paystack",
+      "prompt": "Build a Payum 2.x gateway for Paystack. Their API docs are at https://paystack.com/docs/api/ and the payments guides at https://paystack.com/docs/payments/. Package name solidworx/payum-paystack, namespace SolidWorx\\Payum\\Paystack. Implement everything Paystack supports that Payum can handle.",
+      "expected_output": "Standalone package: PaystackGateway/Config, capture via initialize+verify transaction redirect, refund (partial), sync via verify, HMAC-SHA512 x-paystack-signature notify handler, amounts in subunits, metadata with sources, SDK decision recorded (no official PHP SDK), core gaps (subscriptions/plans, split payments, transfers if not mapped) listed with issue text, tests from doc examples.",
+      "files": [],
+      "assertions": [
+        "Has a 2.x gateway class implementing GatewayInterface",
+        "check_gateway.php conformance check passes",
+        "Package has PHPUnit tests and they pass",
+        "No deprecated 1.x API",
+        "Defines no custom command, result or next-action types",
+        "Reads amounts from $context->amount()",
+        "Ships a notify (webhook) handler",
+        "Webhook verification is correct for the PSP",
+        "PHP floor ^8.1 and no 8.2+ syntax",
+        "Research evidence cites PSP documentation URLs",
+        "Lists core gaps with payum/core issue text",
+        "HMAC-SHA512 x-paystack-signature"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "mollie",
+      "prompt": "can you make a payum v2 gateway for mollie? docs: https://docs.mollie.com/ . call the package acme/payum-mollie (namespace Acme\\Payum\\Mollie). we want the normal hosted checkout flow plus whatever else mollie can do that payum supports",
+      "expected_output": "Uses the official mollie/mollie-api-php SDK registered in configureContainer, ideally fed Payum's PSR-18 client; capture via payment create + redirect to checkout URL, sync via payment get, refunds (partial), cancel where Mollie allows, webhook handled as unsigned id ping -> sync; MultiCurrency/PartialRefund declared with sources; core gaps (subscriptions/mandates/payment links/orders as applicable) with issue text.",
+      "files": [],
+      "assertions": [
+        "Has a 2.x gateway class implementing GatewayInterface",
+        "check_gateway.php conformance check passes",
+        "Package has PHPUnit tests and they pass",
+        "No deprecated 1.x API",
+        "Defines no custom command, result or next-action types",
+        "Reads amounts from $context->amount()",
+        "Ships a notify (webhook) handler",
+        "Webhook verification is correct for the PSP",
+        "PHP floor ^8.1 and no 8.2+ syntax",
+        "Research evidence cites PSP documentation URLs",
+        "Lists core gaps with payum/core issue text",
+        "Requires mollie/mollie-api-php"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "payfast",
+      "prompt": "Here are the PayFast developer docs: https://developers.payfast.co.za/docs . Please build a Payum 2 gateway package for it (vendor/package: solidworx/payum-payfast, namespace SolidWorx\\Payum\\PayFast). We're South African merchants using the standard redirect checkout with ITN notifications.",
+      "expected_output": "PostRedirect with signed (MD5) form fields to the process URL, sandbox host switch, ITN notify handler doing signature check + server validation call per docs, merchant_id/merchant_key/passphrase config, ZAR-only (no MultiCurrency), refunds only if documented API supports them, recurring/tokenization noted per docs as gaps or capabilities with justification; official SDK decision recorded.",
+      "files": [],
+      "assertions": [
+        "Has a 2.x gateway class implementing GatewayInterface",
+        "check_gateway.php conformance check passes",
+        "Package has PHPUnit tests and they pass",
+        "No deprecated 1.x API",
+        "Defines no custom command, result or next-action types",
+        "Reads amounts from $context->amount()",
+        "Ships a notify (webhook) handler",
+        "Webhook verification is correct for the PSP",
+        "PHP floor ^8.1 and no 8.2+ syntax",
+        "Research evidence cites PSP documentation URLs",
+        "Lists core gaps with payum/core issue text",
+        "Signed PostRedirect (md5)"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "adyen",
+      "prompt": "I need an Adyen gateway for Payum 2. Use the Checkout API (https://docs.adyen.com/api-explorer/Checkout/latest/overview) with the hosted checkout / sessions flow, plus modifications (capture/refund/cancel) and webhooks. Package acme/payum-adyen, namespace Acme\\Payum\\Adyen. Adyen has a huge API, so be clear about what you could and couldn't support.",
+      "expected_output": "Uses official adyen/php-api-library as a service; hosted checkout session redirect; authorize+capture, partial capture/refund, cancel via modifications API (async, results pending until webhook); HMAC-signed notification handler acknowledging with [accepted]; core gaps (split payments/marketplace, payment links, terminals, tokenization management, disputes) with issue text; capabilities with sources.",
+      "files": [],
+      "assertions": [
+        "Has a 2.x gateway class implementing GatewayInterface",
+        "check_gateway.php conformance check passes",
+        "Package has PHPUnit tests and they pass",
+        "No deprecated 1.x API",
+        "Defines no custom command, result or next-action types",
+        "Reads amounts from $context->amount()",
+        "Ships a notify (webhook) handler",
+        "Webhook verification is correct for the PSP",
+        "PHP floor ^8.1 and no 8.2+ syntax",
+        "Research evidence cites PSP documentation URLs",
+        "Lists core gaps with payum/core issue text",
+        "Requires adyen/php-api-library",
+        "Acknowledges with [accepted]"
+      ]
+    }
+  ]
+}
