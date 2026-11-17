@@ -1,0 +1,26 @@
+{
+  "skill_name": "payum-upgrade-symfony",
+  "evals": [
+    {
+      "id": 1,
+      "name": "full-upgrade-v1-app",
+      "prompt": "Our Symfony 6.4 shop still runs Payum 1.7 with payum-bundle. Upgrade it to Payum 2 and get rid of as many deprecations as you can. Stripe checkout and our acme gateway are configured in config/packages/payum.yaml.",
+      "expected_output": "Both upgrade guides fetched; inventory run; packages required together; propel2 storage replaced; existing Payment status handled per the guide (column `state` with non-Payum values: rename and override, or ask); tag alias flagged; DBAL 4 object type registered; acme switched to `config: Acme\\Payum\\AcmeConfig` with arguments and its tagged action dealt with; stripe kept on factory; getTokenFactory/createCaptureToken replaced by prepare(); GetHumanStatus kept for stripe-served code; no amount-carrying command sent through the legacy adapter; migration generated, not run; report with a gateway table.",
+      "files": ["fixture-app/"]
+    },
+    {
+      "id": 2,
+      "name": "which-gateways-are-v2-ready",
+      "prompt": "before we touch anything: which of our payum gateways already support payum v2 and which do I need to bump? symfony app, payum-bundle",
+      "expected_output": "Runs the inventory, reports per gateway whether the installed version ships a GatewayConfig class and whether a newer release does (checked with composer show --all or the package's UPGRADE.md), recommends versions, changes no files.",
+      "files": ["fixture-app/"]
+    },
+    {
+      "id": 3,
+      "name": "phase-one-only",
+      "prompt": "I just ran composer require payum/core:^2.0 in my Symfony app and now the container won't build and tests fail. Just get it working again on Payum 2, I'll deal with the deprecations later.",
+      "expected_output": "Fetches the Symfony upgrade guide, fixes only the breaking items (status column, propel, alias tags, DBAL 4, signatures), runs cache:clear, lint:container and the tests, does not rewrite controllers, lists remaining deprecations for later.",
+      "files": ["fixture-app/"]
+    }
+  ]
+}
