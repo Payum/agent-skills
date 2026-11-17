@@ -1,0 +1,26 @@
+{
+  "skill_name": "payum-install-symfony",
+  "evals": [
+    {
+      "id": 1,
+      "name": "shop-with-orders",
+      "prompt": "We have a small Symfony 7 webshop (Doctrine, Twig, App\\Entity\\Order with a decimal total). Customers currently just get emailed bank details. I want proper online card payments with Stripe using Payum. Can you set it up?",
+      "expected_output": "Fetches get-started, supported-gateways and gateways docs; inspects Order and conventions; asks the step-3 questions pre-filled (one-off purchases, Stripe, new Payment linked to Order, webhooks/refunds?); shows a plan and waits; then requires bundle + payum/core ^2 + Stripe package, Payment (ManyToOne Order) and PaymentToken entities in the app's mapping style, migration generated not run, payum.yaml with config: class and %env()% keys, checkout + done routes, decimal-to-minor-unit conversion in one place, StatusChanged listener marking the order paid, Offline-gateway functional test, report with manual steps.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "saas-subscriptions-with-stripe-sdk",
+      "prompt": "our symfony saas (src/Billing has a StripeService using stripe/stripe-php directly for monthly plans + a webhook controller) — i want to move payments onto payum. what do we need and can you do it",
+      "expected_output": "Detects stripe/stripe-php, StripeService and the webhook controller; explains plainly that Payum takes payments but does not run plans/billing cycles/dunning and what stays with Stripe; recommends a Payum Stripe gateway package with a 2.x-compatible version checked via docs/composer; asks replace / side-by-side / leave before touching code; does not delete StripeService or the webhook route unasked.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "api-only-invoices-no-provider",
+      "prompt": "Symfony 6.4 API Platform app that issues invoices to B2B customers in South Africa (ZAR) and the EU (EUR). No payment provider chosen yet. Add a way for customers to pay an invoice online via Payum.",
+      "expected_output": "Recommends 2-3 providers from the supported-gateways page that cover ZAR and EUR with reasons; proposes Payment linked to Invoice; API-only flow returns the capture URL as JSON instead of redirecting; partial payments / webhooks asked about; plan approved before building; gateways in sandbox mode with env placeholders.",
+      "files": []
+    }
+  ]
+}
