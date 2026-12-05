@@ -18,6 +18,7 @@ when your request matches it.
 | [`payum-create-gateway`](skills/payum-create-gateway/) | Builds a new Payum 2.x gateway for a payment provider from its online docs: handlers, webhooks, metadata, capabilities and tests, with an official SDK where one exists |
 | [`payum-upgrade-symfony`](skills/payum-upgrade-symfony/) | Upgrades a Symfony application from Payum 1.x to 2.x through PayumBundle: packages, breaking changes, gateway config classes and deprecated controller code, and reports which gateways have a 2.x-ready release |
 | [`payum-install-symfony`](skills/payum-install-symfony/) | Adds payments to a Symfony application with no Payum yet: asks what it sells and how, recommends gateways, and writes the bundle config, entities, migration, controllers, status listener and tests in the app's own style |
+| [`payum-add-webhooks`](skills/payum-add-webhooks/) | Wires payment webhooks into a Symfony or plain PHP app that already uses Payum 2: the notify route, signature verification with the secret from the environment, and order updates from a status listener |
 <!-- skills:end -->
 
 ## Install
