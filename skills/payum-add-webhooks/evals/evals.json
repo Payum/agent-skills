@@ -1,0 +1,26 @@
+{
+  "skill_name": "payum-add-webhooks",
+  "evals": [
+    {
+      "id": 1,
+      "name": "symfony-stripe-single-endpoint",
+      "prompt": "Our Symfony 7 shop already takes Stripe payments through PayumBundle and payum/core 2 (gateway `stripe` in config/packages/payum.yaml, App\\Entity\\Payment linked to App\\Entity\\Order). Orders paid by SEPA or 3DS sometimes stay 'pending' forever. Set up Stripe webhooks so the order gets marked paid. Stripe wants one endpoint URL in its dashboard.",
+      "expected_output": "Fetches the notification, payment-status and Symfony webhooks pages; confirms payum/core 2.x; reads the Stripe gateway's notify handler for the secret option name; plans before editing. Uses the bundle's payum_notify_do_unsafe route (no custom controller), gives https://<host>/payment/notify/unsafe/stripe; webhook secret via %env(STRIPE_WEBHOOK_SECRET)% with an empty .env entry; PUBLIC_ACCESS rule for ^/payment/notify if a firewall covers it; persistent reference index (ReferenceRecord entity + StorageReferenceIndex tagged payum.global_service) with a migration shown but not run; #[AsEventListener] StatusChanged listener marking the order paid idempotently; WebhookRejected logger; tests for the listener and a 400 on a bad signature; report lists manual steps.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "plain-php-paypal-notify-script",
+      "prompt": "i have a plain php app (no framework, public/ folder with capture.php and done.php built from the payum get-started guide, payum/core 2.x, paypal gateway). payments get captured but when paypal confirms later nothing updates in my orders table. how do i hook up the notifications?",
+      "expected_output": "Detects plain PHP and follows references/plain-php.md; finds where PayumBuilder is built; adds a PSR-14 dispatcher via addGlobalService(EventDispatcherInterface::class, ...) if missing (asking before adding a package); writes notify.php following the docs (token verify -> NotifyCommand::forToken -> 400 on WebhookNotVerifiedException, 404 on bad token, Acknowledgement); StatusChanged listener updating the orders table, moved out of done.php if done.php does it; secrets from env; curl check for 400; no hand-written PayPal IPN verification.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "symfony-existing-handwritten-webhook",
+      "prompt": "We're on payum 2 with the Symfony bundle, but someone wrote src/Controller/StripeWebhookController.php that calls \\Stripe\\Webhook::constructEvent and updates orders directly. Can we move this onto Payum's webhook handling and process them via Messenger so Stripe gets a fast response?",
+      "expected_output": "Finds the hand-written controller and describes what it does; asks replace / run both / leave and does not delete it unasked; plans the bundle's notify route with the webhook secret in the gateway options; moves order updates into a StatusChanged listener; installs/enables symfony/webhook, remote-event and messenger with framework.remote_event and routes ConsumeRemoteEventMessage to a durable transport; tells the user to run messenger:consume and to repoint the Stripe dashboard URL; does not parse Stripe payloads in app code.",
+      "files": []
+    }
+  ]
+}
